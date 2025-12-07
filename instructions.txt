@@ -1,0 +1,158 @@
+How to Run the Program
+
+Make sure all three files are in the same folder:
+BloodSugarCompanion.java
+UserProfile.java
+RecommendationEngine.java
+
+I did this project in VsCode so I reccommend opening the file in that. My file was named BloodSugarProject. 
+Then just open a terminal. I used powershell. 
+
+Compile: javac *.java (I had to use "javac -source 8 -target 8 *.java" because my java isn't up to date)
+
+Run: java BloodSugarCompanion
+
+The program is completely on console and uses number menus and text input.
+
+Main Menu:
+
+After starting the program you see:
+
+1) Log in as patient (diabetic)
+2) Log in as caregiver
+0) Exit
+
+Everything starts with creating accounts, then logging in.
+
+Patient (Diabetic) Flow
+1. Create a Patient Account and Profile
+
+From the main menu, choose:
+
+1) Log in as patient (diabetic)
+
+When asked:
+Do you already have a patient account? (y/n)
+Type n for first-time setup.
+
+You’ll be asked to:
+Choose a username
+Must be unique (cannot already be used by another patient or caregiver).
+Create a password
+Must be at least 8 characters (letters, numbers, or special characters).
+Enter profile information:
+Name
+Age (years)
+Weight in pounds (lb)
+Height in inches (in)
+Insulin sensitivity (mg/dL lowered per 1 unit of insulin)
+Carb impact (mg/dL raised per 1 gram of carbs)
+The program will then:
+Create a patient profile
+Generate a 6-digit access code
+This code is what caregivers will use to link themselves to this patient.
+Save everything to file.
+Keep that access code; you’ll need it later.
+
+2. Log in as an Existing Patient
+
+On the main menu:
+1) Log in as patient (diabetic)
+Answer y when asked if you already have an account.
+Enter your username and password.
+If correct, you’re taken to the Patient Menu.
+
+3. Patient Menu Options
+
+Once logged in as a patient, you see:
+1) View patient profile details
+Shows all stored info: name, age, weight (lb), height (in), insulin sensitivity, carb impact, access code, and current caregivers.
+
+2) Edit patient profile
+Lets you update:
+Name
+Age
+Weight (lb)
+Height (in)
+Insulin sensitivity
+Carb impact
+
+Changes are saved back to the file.
+
+3) Manage caregivers (view/remove)
+View a numbered list of caregivers currently linked to you.
+Remove a caregiver by selecting its number.
+This also removes that caregiver’s login account, so they can no longer sign in.
+
+4) Enter blood sugar scenario (recommend insulin or sugar)
+Steps:
+Enter current blood sugar (mg/dL).
+Enter desired/target blood sugar (mg/dL).
+Choose:
+1 if blood sugar is too high → program gives an estimated insulin dose.
+2 if blood sugar is too low → program gives grams of carbs and approximate food suggestions.
+The program reminds you this is a simplified, non-medical estimate.
+
+0) Log out
+Returns to the main menu.
+
+
+
+
+
+CAREGIVER FLOW
+
+
+1. Create a Caregiver Account
+From the main menu:
+
+2) Log in as caregiver
+
+When asked:
+Do you already have a caregiver account? (y/n)
+Type n for first-time setup.
+You’ll be asked to:
+Choose a caregiver username
+Must be unique.
+Create a password
+At least 8 characters.
+Enter relationship to the patient
+For example: Mom, Dad, Roommate, Coworker.
+Enter the patient’s access code 
+This must match the code that the patient saw when they created their profile.
+If correct, your caregiver account is linked to that patient.
+Your name (username (relationship)) is automatically added to the patient’s caregiver list.
+Everything is saved to file.
+
+2. Log in as an Existing Caregiver
+
+From main menu:
+2) Log in as caregiver
+Answer y when asked if you already have an account.
+Enter your caregiver username and password.
+If valid, you’re logged in and automatically connected to the patient whose access code you used when creating your account.
+
+3. Caregiver Menu Options
+After logging in as a caregiver, you see:
+1) View patient profile details
+Shows the patient’s stored profile (read-only for the caregiver).
+2) Enter blood sugar scenario for patient
+Same steps as the patient side:
+Enter current blood sugar.
+Enter desired blood sugar.
+Choose:
+1 for too high (insulin suggestion).
+2 for too low (carb suggestion and food examples).
+
+3) View patient's caregivers
+Shows the list of all caregivers currently linked to this patient.
+
+0) Log out
+Returns to the main menu.
+
+That’s all the core functionality:
+
+Patients create accounts, set up their profile, and get an access code.
+Caregivers create accounts using that code to link to a specific patient.
+Patients can later remove caregivers if needed.
+Both sides can run blood sugar scenarios to see recommendations.
